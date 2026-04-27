@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrede.com — Florianópolis SC</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--purple:#6c47ff;--violet:#9b72ff;--light:#f8f7ff;--dark:#0f0b24;--mid:#1a1440;--white:#ffffff;--grey:#8a85aa;--soft:#e8e5ff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--light);color:var(--dark);font-family:'Manrope',sans-serif;overflow-x:hidden;}
+
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(248,247,255,0.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(108,71,255,0.1);display:flex;justify-content:space-between;align-items:center;padding:1rem 4rem;}
+.nav-logo{font-size:1.3rem;font-weight:800;color:var(--dark);letter-spacing:-0.03em;}
+.nav-logo span{color:var(--purple);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{color:var(--grey);text-decoration:none;font-size:0.82rem;font-weight:600;transition:color 0.2s;}
+.nav-links a:hover{color:var(--purple);}
+
+.hero{min-height:100vh;padding-top:72px;background:var(--dark);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding-left:4rem;padding-right:4rem;}
+.hero-orbs{position:absolute;inset:0;pointer-events:none;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);}
+.orb1{width:500px;height:500px;background:rgba(108,71,255,0.25);top:-100px;left:-100px;}
+.orb2{width:400px;height:400px;background:rgba(155,114,255,0.15);bottom:-80px;right:-80px;}
+.orb3{width:300px;height:300px;background:rgba(108,71,255,0.1);top:50%;right:15%;}
+.hero-content{position:relative;z-index:2;max-width:800px;}
+.hero-chip{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(108,71,255,0.2);border:1px solid rgba(108,71,255,0.4);color:var(--violet);padding:0.4rem 1.2rem;border-radius:20px;font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:2rem;}
+.hero-content h1{font-size:clamp(2.8rem,6vw,5.5rem);font-weight:800;line-height:1.05;letter-spacing:-0.04em;color:var(--white);margin-bottom:1.5rem;}
+.hero-content h1 .grad{background:linear-gradient(135deg,var(--violet),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-content p{font-size:1.05rem;color:rgba(255,255,255,0.5);line-height:1.8;max-width:560px;margin:0 auto 2.5rem;font-weight:300;}
+.ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-purple{background:var(--purple);color:white;padding:1rem 2.5rem;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.9rem;transition:all 0.2s;box-shadow:0 8px 30px rgba(108,71,255,0.4);}
+.btn-purple:hover{background:var(--violet);transform:translateY(-2px);}
+.btn-soft{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:white;padding:1rem 2.5rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.9rem;transition:all 0.2s;}
+.btn-soft:hover{background:rgba(255,255,255,0.12);}
+.hero-stats{margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:600px;margin-left:auto;margin-right:auto;}
+.hs{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:1.5rem;text-align:center;}
+.hs-n{font-size:2rem;font-weight:800;color:var(--white);}
+.hs-l{font-size:0.7rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.2rem;}
+
+.services{padding:6rem 4rem;background:var(--white);}
+.sv-header{text-align:center;margin-bottom:4rem;}
+.sv-pre{font-size:0.72rem;letter-spacing:0.2em;color:var(--purple);text-transform:uppercase;font-weight:700;margin-bottom:0.6rem;}
+.sv-title{font-size:2.5rem;font-weight:800;color:var(--dark);letter-spacing:-0.03em;}
+.sv-title span{color:var(--purple);}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.sc{background:var(--light);border-radius:12px;padding:2rem;border:1px solid rgba(108,71,255,0.08);transition:all 0.3s;}
+.sc:hover{box-shadow:0 12px 40px rgba(108,71,255,0.15);transform:translateY(-4px);border-color:rgba(108,71,255,0.2);}
+.sc .chip{display:inline-block;background:var(--soft);color:var(--purple);padding:0.25rem 0.7rem;border-radius:4px;font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;}
+.sc-icon{font-size:2rem;margin-bottom:0.8rem;display:block;}
+.sc h3{font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:0.5rem;letter-spacing:-0.01em;}
+.sc p{font-size:0.83rem;color:var(--grey);line-height:1.7;}
+
+.about{padding:6rem 4rem;background:var(--light);}
+.ai{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.at h2{font-size:2.2rem;font-weight:800;color:var(--dark);letter-spacing:-0.03em;margin-bottom:1.5rem;}
+.at h2 span{color:var(--purple);}
+.at p{font-size:0.92rem;color:var(--grey);line-height:1.9;margin-bottom:1rem;}
+.info-box{background:var(--dark);border-radius:16px;padding:0;overflow:hidden;}
+.ir{display:flex;border-bottom:1px solid rgba(255,255,255,0.06);}
+.ir:last-child{border-bottom:none;}
+.ik{padding:0.9rem 1.2rem;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(155,114,255,0.6);font-weight:700;min-width:130px;display:flex;align-items:center;}
+.iv{padding:0.9rem 1.2rem;font-size:0.85rem;color:rgba(255,255,255,0.85);}
+.av{background:var(--purple);color:white;padding:0.15rem 0.5rem;border-radius:3px;font-size:0.68rem;font-weight:700;}
+
+.contact{background:linear-gradient(135deg,var(--purple),var(--mid));padding:5rem 4rem;text-align:center;}
+.contact h2{font-size:2.5rem;font-weight:800;color:white;letter-spacing:-0.03em;margin-bottom:0.8rem;}
+.contact p{color:rgba(255,255,255,0.55);margin-bottom:3rem;font-size:1rem;}
+.cp{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;}
+.cpi{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:1.2rem 2rem;color:white;font-size:0.88rem;backdrop-filter:blur(8px);}
+
+footer{background:var(--dark);padding:1.5rem 4rem;display:flex;justify-content:space-between;}
+footer p{font-size:0.75rem;color:#2a2450;}
+
+@media(max-width:900px){.hero-stats{grid-template-columns:1fr;}.ai{grid-template-columns:1fr;}.sg{grid-template-columns:1fr;}.services,.about,.contact{padding:3rem 1.5rem;}.hero{padding:3rem 1.5rem;}nav{padding:1rem 1.5rem;}.nav-links{display:none;}footer{flex-direction:column;gap:0.5rem;padding:1rem 1.5rem;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">adrede<span>.com</span></div>
+  <ul class="nav-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<section id="inicio" class="hero">
+  <div class="hero-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-chip">🎓 Itacorubi · Florianópolis · SC</div>
+    <h1>Educação, <span class="grad">Tecnologia</span><br>e Crescimento</h1>
+    <p>Cursos, consultoria em TI, web design, desenvolvimento de software, marketing digital e muito mais. Transformando conhecimento em resultado.</p>
+    <div class="ctas">
+      <a href="#contato" class="btn-purple">Começar Agora</a>
+      <a href="#servicos" class="btn-soft">Ver Serviços</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-n">2022</div><div class="hs-l">Fundação</div></div>
+      <div class="hs"><div class="hs-n">SC</div><div class="hs-l">Santa Catarina</div></div>
+      <div class="hs"><div class="hs-n">ME</div><div class="hs-l">Porte</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicos" class="services">
+  <div class="sv-header">
+    <div class="sv-pre">O que entregamos</div>
+    <div class="sv-title">Nossos <span>Serviços</span></div>
+  </div>
+  <div class="sg">
+    <div class="sc"><div class="chip">Educação</div><span class="sc-icon">📚</span><h3>Cursos e Treinamentos</h3><p>Cursos e treinamentos em informática, desenvolvimento profissional, gestão e psicologia aplicada.</p></div>
+    <div class="sc"><div class="chip">Tecnologia</div><span class="sc-icon">💻</span><h3>Consultoria em TI</h3><p>Consultoria em tecnologia da informação, suporte técnico, manutenção e hospedagem na internet.</p></div>
+    <div class="sc"><div class="chip">Design</div><span class="sc-icon">🎨</span><h3>Web Design</h3><p>Criação de sites, interfaces e experiências digitais que encantam usuários e convertem clientes.</p></div>
+    <div class="sc"><div class="chip">Dev</div><span class="sc-icon">⚙️</span><h3>Desenvolvimento de Software</h3><p>Desenvolvimento e licenciamento de programas de computador customizáveis para seu negócio.</p></div>
+    <div class="sc"><div class="chip">Marketing</div><span class="sc-icon">📣</span><h3>Marketing Digital</h3><p>Agência de publicidade, marketing direto, promoção de vendas e pesquisas de mercado e opinião.</p></div>
+    <div class="sc"><div class="chip">Gestão</div><span class="sc-icon">📊</span><h3>Consultoria Empresarial</h3><p>Consultoria em gestão empresarial, apoio administrativo e intermediação de serviços e negócios.</p></div>
+  </div>
+</section>
+
+<section id="sobre" class="about">
+  <div class="ai">
+    <div class="at">
+      <h2>Sobre a <span>Adrede</span></h2>
+      <p>A Adrede Cursos, Consultoria e Representações Ltda (Adrede.com) nasceu em outubro de 2022 em Florianópolis - SC, com a missão de democratizar o acesso a educação de qualidade e consultoria especializada em tecnologia e gestão.</p>
+      <p>Atuamos remotamente em todo o Brasil, entregando cursos, soluções de TI, web design, marketing digital e consultoria empresarial para empreendedores e empresas que querem crescer.</p>
+    </div>
+    <div class="info-box">
+      <div class="ir"><div class="ik">Razão Social</div><div class="iv">ADREDE CURSOS, CONSULTORIA E REPRESENTACOES LTDA</div></div>
+      <div class="ir"><div class="ik">Fantasia</div><div class="iv">ADREDE.COM</div></div>
+      <div class="ir"><div class="ik">CNPJ</div><div class="iv">48.311.316/0001-20</div></div>
+      <div class="ir"><div class="ik">Abertura</div><div class="iv">17/10/2022</div></div>
+      <div class="ir"><div class="ik">Situação</div><div class="iv"><span class="av">ATIVA</span></div></div>
+      <div class="ir"><div class="ik">Endereço</div><div class="iv">Srv. Antonio Cipriano Pereira, 168 — Apt 902</div></div>
+      <div class="ir"><div class="ik">Bairro</div><div class="iv">Itacorubi — Florianópolis/SC</div></div>
+      <div class="ir"><div class="ik">CEP</div><div class="iv">88.034-280</div></div>
+      <div class="ir"><div class="ik">Telefone</div><div class="iv">(41) 9686-9828</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contact">
+  <h2>Fale com a Adrede</h2>
+  <p>Pronto para transformar seu negócio? Entre em contato e descubra como podemos ajudar.</p>
+  <div class="cp">
+    <div class="cpi">📞 (41) 9686-9828</div>
+    <div class="cpi">✉️ MEUCNPJ@CONTABILIZEI.COM.BR</div>
+    <div class="cpi">📍 Florianópolis — SC</div>
+  </div>
+</section>
+
+<footer>
+  <p>CNPJ: 48.311.316/0001-20 · ADREDE CURSOS, CONSULTORIA E REPRESENTACOES LTDA</p>
+  <p>© 2026 — adrede.com — Todos os direitos reservados</p>
+</footer>
+</body>
+</html>
